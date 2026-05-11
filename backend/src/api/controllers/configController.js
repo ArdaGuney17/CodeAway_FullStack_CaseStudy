@@ -1,4 +1,4 @@
-const configService = require('../../../services/configService');
+const configService = require('../../services/configService');
 
 class ConfigController {
   async getAll(req, res) {

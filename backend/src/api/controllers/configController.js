@@ -36,31 +36,8 @@ class ConfigController {
   // The endpoint for mobile apps
   async getAppConfig(req, res) {
     try {
-      const country = req.query.country;
-      const configs = await configService.getAllConfigs();
-      
-      const response = {};
-      configs.forEach(config => {
-        let value = config.defaultValue;
-        
-        if (country && config.countryOverrides && config.countryOverrides[country]) {
-          value = config.countryOverrides[country];
-        }
-        
-        // Handle type conversion if necessary (stored as strings in sample)
-        if (config.type === 'number') {
-          response[config.key] = parseFloat(value);
-        } else if (config.type === 'json') {
-          try {
-            response[config.key] = JSON.parse(value);
-          } catch (e) {
-            response[config.key] = value;
-          }
-        } else {
-          response[config.key] = value;
-        }
-      });
-      
+      const { country } = req.query;
+      const response = await configService.getServedConfig(country);
       res.json(response);
     } catch (error) {
       res.status(500).json({ error: error.message });

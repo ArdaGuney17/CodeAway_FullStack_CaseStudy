@@ -49,6 +49,36 @@ class ConfigService {
     const docRef = await db.collection('configs').add(configData);
     return { id: docRef.id, ...configData };
   }
+
+  async getServedConfig(countryCode) {
+    const configs = await this.getAllConfigs();
+    const country = countryCode ? countryCode.toUpperCase() : null;
+    
+    const response = {};
+    configs.forEach(config => {
+      let value = config.defaultValue;
+      
+      // Apply country override if available
+      if (country && config.countryOverrides && config.countryOverrides[country]) {
+        value = config.countryOverrides[country];
+      }
+      
+      // Proper type conversion
+      if (config.type === 'number') {
+        response[config.key] = parseFloat(value);
+      } else if (config.type === 'json') {
+        try {
+          response[config.key] = typeof value === 'string' ? JSON.parse(value) : value;
+        } catch (e) {
+          response[config.key] = value;
+        }
+      } else {
+        response[config.key] = value;
+      }
+    });
+    
+    return response;
+  }
 }
 
 module.exports = new ConfigService();

@@ -99,7 +99,18 @@ ${JSON.stringify(Object.fromEntries(countries.map(c => [c, 'suggested_value'])),
         } else if (key.includes('url') || key.includes('endpoint')) {
           suggestions[country] = defaultValue.replace(/\.com/, `.${country.toLowerCase()}`);
         } else {
-          suggestions[country] = `${defaultValue} (${country})`;
+          // String type — provide localized hints or smarter variations
+          if (key.includes('version')) {
+            suggestions[country] = defaultValue; // Versions usually don't change by country unless specific
+          } else if (key.includes('color') || key.includes('theme')) {
+            const colors = { 'TR': '#E30A17', 'US': '#002868', 'DE': '#FFCE00', 'FR': '#002395', 'GB': '#00247D' };
+            suggestions[country] = colors[country] || defaultValue;
+          } else if (key.includes('text') || key.includes('title') || key.includes('label')) {
+            const greetings = { 'TR': 'Merhaba', 'US': 'Hello', 'DE': 'Hallo', 'FR': 'Bonjour', 'GB': 'Hi' };
+            suggestions[country] = `${greetings[country] || defaultValue} (localized)`;
+          } else {
+            suggestions[country] = `${defaultValue}`; // Just keep default if we don't have a good idea
+          }
         }
       }
     }

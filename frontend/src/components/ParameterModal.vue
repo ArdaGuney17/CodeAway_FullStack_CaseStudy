@@ -61,50 +61,10 @@
         </div>
 
         <!-- Country Overrides -->
-        <div class="space-y-4 pt-4 border-t border-gray-100">
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-bold text-gray-900 flex items-center">
-              <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a3 3 0 013 3V16.5a1.5 1.5 0 001.5 1.5h.5m-5.312-1.312a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              Country Overrides
-            </h4>
-            <button @click="addOverride" type="button" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors">
-              + ADD COUNTRY
-            </button>
-          </div>
-
-          <div class="space-y-3">
-            <div v-for="(override, index) in overridesList" :key="index" class="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <div class="w-24">
-                <input 
-                  v-model="override.country" 
-                  type="text" 
-                  placeholder="TR" 
-                  maxlength="2"
-                  class="w-full px-3 py-1.5 border border-gray-200 rounded focus:ring-2 focus:ring-indigo-500 outline-none text-xs font-bold uppercase text-center" 
-                />
-              </div>
-              <div class="flex-1">
-                <input 
-                  v-model="override.value" 
-                  type="text" 
-                  placeholder="Override Value" 
-                  class="w-full px-3 py-1.5 border border-gray-200 rounded focus:ring-2 focus:ring-indigo-500 outline-none text-xs font-mono" 
-                />
-              </div>
-              <button @click="removeOverride(index)" class="text-gray-400 hover:text-red-500 transition-colors">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-              </button>
-            </div>
-            
-            <div v-if="overridesList.length === 0" class="text-center py-6 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
-              <p class="text-xs text-gray-400">No country overrides configured.</p>
-            </div>
-          </div>
-        </div>
+        <CountryOverridesPanel 
+          :overrides="overridesList" 
+          :config-data="form" 
+        />
 
         <div v-if="error" class="bg-red-50 text-red-600 text-xs p-4 rounded-lg border border-red-100 font-medium">
           {{ error }}
@@ -130,6 +90,7 @@
 
 <script setup>
 import { ref, watch, reactive } from 'vue';
+import CountryOverridesPanel from './CountryOverridesPanel.vue';
 
 const props = defineProps({
   isOpen: Boolean,
@@ -176,13 +137,7 @@ watch(() => props.isOpen, (isOpen) => {
   }
 });
 
-function addOverride() {
-  overridesList.value.push({ country: '', value: '' });
-}
-
-function removeOverride(index) {
-  overridesList.value.splice(index, 1);
-}
+// The addOverride and removeOverride functions are now inside CountryOverridesPanel.vue
 
 async function save() {
   if (!form.key || !form.defaultValue) {

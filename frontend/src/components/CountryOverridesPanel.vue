@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-6 pt-8 border-t border-[#1F1F1F]">
+  <div class="space-y-6 pt-8 border-t border-[#1F1235]">
     <div class="flex items-center justify-between">
-      <h4 class="text-[10px] font-black text-[#E30A17] uppercase tracking-[0.2em] flex items-center">
+      <h4 class="text-[10px] font-black text-[#8B5CF6] uppercase tracking-[0.2em] flex items-center">
         <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a3 3 0 013 3V16.5a1.5 1.5 0 001.5 1.5h.5m-5.312-1.312a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
         </svg>
@@ -21,7 +21,7 @@
           <span v-else class="mr-1.5">✨</span>
           AI ASSIST
         </button>
-        <button @click="addOverride" type="button" class="text-[10px] font-black text-white hover:text-[#E30A17] transition-colors uppercase tracking-widest">
+        <button @click="addOverride" type="button" class="text-[10px] font-black text-white hover:text-[#8B5CF6] transition-colors uppercase tracking-widest">
           + ADD REGION
         </button>
       </div>
@@ -38,7 +38,7 @@
         </button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div v-for="(value, country) in aiSuggestions" :key="country" class="flex items-center justify-between bg-[#1A1A1A] p-3 rounded-xl border border-amber-900/20">
+        <div v-for="(value, country) in aiSuggestions" :key="country" class="flex items-center justify-between bg-[#080112] p-3 rounded-xl border border-amber-900/20">
           <div class="flex items-center space-x-3">
             <span class="text-[10px] font-black px-2 py-1 bg-amber-900/30 text-amber-500 rounded border border-amber-900/20">{{ country }}</span>
             <span class="text-[11px] font-mono font-bold text-gray-300 truncate max-w-[100px]">{{ value }}</span>
@@ -54,14 +54,14 @@
     </div>
 
     <div class="space-y-4">
-      <div v-for="(override, index) in overrides" :key="index" class="flex items-center space-x-4 bg-[#161616] p-4 rounded-2xl border border-[#262626] group transition-all hover:border-[#333]">
+      <div v-for="(override, index) in overrides" :key="index" class="flex items-center space-x-4 bg-[#0F091A] p-4 rounded-2xl border border-[#1F1235] group transition-all hover:border-[#8B5CF6]/30">
         <div class="w-24">
           <input 
             v-model="override.country" 
             type="text" 
             placeholder="TR" 
             maxlength="2"
-            class="w-full px-4 py-2.5 bg-[#1A1A1A] border border-[#262626] rounded-xl focus:ring-2 focus:ring-[#E30A17] outline-none text-xs font-black uppercase text-center text-white" 
+            class="w-full px-4 py-2.5 bg-[#080112] border border-[#1F1235] rounded-xl focus:ring-2 focus:ring-[#8B5CF6] outline-none text-xs font-black uppercase text-center text-white" 
           />
         </div>
         <div class="flex-1">
@@ -69,7 +69,7 @@
             v-model="override.value" 
             type="text" 
             placeholder="Regional value..." 
-            class="w-full px-4 py-2.5 bg-[#1A1A1A] border border-[#262626] rounded-xl focus:ring-2 focus:ring-[#E30A17] outline-none text-xs font-bold text-white font-mono" 
+            class="w-full px-4 py-2.5 bg-[#080112] border border-[#1F1235] rounded-xl focus:ring-2 focus:ring-[#8B5CF6] outline-none text-xs font-bold text-white font-mono" 
           />
         </div>
         <button @click="removeOverride(index)" class="text-gray-600 hover:text-red-500 transition-colors">
@@ -79,7 +79,7 @@
         </button>
       </div>
       
-      <div v-if="overrides.length === 0 && !aiLoading" class="text-center py-10 bg-[#0D0D0D] rounded-2xl border-2 border-dashed border-[#1F1F1F]">
+      <div v-if="overrides.length === 0 && !aiLoading" class="text-center py-10 bg-[#080112] rounded-2xl border-2 border-dashed border-[#1F1235]">
         <p class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">No Regional Overrides Defined</p>
       </div>
     </div>

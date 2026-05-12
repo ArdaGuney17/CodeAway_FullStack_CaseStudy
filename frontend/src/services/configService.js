@@ -43,5 +43,19 @@ export const configService = {
     });
     if (!response.ok) throw new Error('Failed to create config');
     return response.json();
+  },
+
+  async getAiSuggestions(payload) {
+    const headers = await getHeaders();
+    const response = await fetch(`${API_URL}/api/ai/suggest`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Failed to get AI suggestions');
+    }
+    return response.json();
   }
 };

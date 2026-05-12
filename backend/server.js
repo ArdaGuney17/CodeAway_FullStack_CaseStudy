@@ -18,12 +18,14 @@ const checkApiToken = (req, res, next) => {
 };
 
 const configRoutes = require('./src/api/routes/configRoutes');
+const aiRoutes = require('./src/api/routes/aiRoutes');
 
 // Public serving endpoint with token check
 app.use('/api/configs/serve', checkApiToken); 
 
 // Routes
 app.use('/api/configs', configRoutes);
+app.use('/api/ai', aiRoutes);
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date() });

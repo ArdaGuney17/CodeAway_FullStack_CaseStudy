@@ -1,7 +1,52 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --codeway-red: #E30A17;
+  --codeway-dark: #0A0A0A;
+  --codeway-card: #161616;
+  --codeway-border: #262626;
+  --codeway-text: #F5F5F5;
+  --codeway-text-dim: #A3A3A3;
+}
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: #f3f4f6;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--codeway-dark);
+  color: var(--codeway-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.glass-card {
+  background: rgba(22, 22, 22, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--codeway-border);
+}
+
+.btn-primary {
+  background-color: var(--codeway-red);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  background-color: #f51b28;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(227, 10, 23, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--codeway-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--codeway-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
 }

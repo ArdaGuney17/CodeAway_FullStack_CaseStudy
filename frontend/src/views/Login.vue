@@ -1,43 +1,53 @@
 <template>
-  <div class="min-h-screen bg-gray-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+  <div class="min-h-screen bg-[#0A0A0A] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
     <div class="sm:mx-auto sm:w-full sm:max-w-md">
-      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
-        Please sign in
+      <div class="flex justify-center mb-10">
+        <div class="w-16 h-16 bg-[#E30A17] rounded-2xl flex items-center justify-center shadow-2xl shadow-red-900/30">
+          <span class="text-white font-black text-3xl italic">C</span>
+        </div>
+      </div>
+      <h2 class="text-center text-4xl font-black text-white tracking-tighter uppercase italic italic-bold">
+        Codeway Console
       </h2>
+      <p class="mt-2 text-center text-sm text-gray-500 font-bold tracking-widest uppercase">
+        Authentication Required
+      </p>
     </div>
 
-    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-      <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
-        <form class="space-y-6" @submit.prevent="handleLogin">
-          <div>
-            <label for="email" class="block text-sm font-medium text-gray-700">
-              Email address
+    <div class="mt-12 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
+      <div class="bg-[#111] py-10 px-6 shadow-2xl sm:rounded-3xl sm:px-10 border border-[#1F1F1F]">
+        <form class="space-y-8" @submit.prevent="handleLogin">
+          <div class="space-y-1">
+            <label for="email" class="block text-[10px] font-black text-[#E30A17] uppercase tracking-[0.2em] ml-1">
+              EMAIL ADDRESS
             </label>
             <div class="mt-1">
               <input id="email" name="email" type="email" autocomplete="email" required v-model="email"
-                class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" />
+                placeholder="admin@codeway.com"
+                class="appearance-none block w-full px-4 py-3 bg-[#1A1A1A] border border-[#262626] rounded-xl shadow-sm placeholder-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-[#E30A17] focus:border-transparent sm:text-sm font-bold transition-all" />
             </div>
           </div>
 
-          <div>
-            <label for="password" class="block text-sm font-medium text-gray-700">
-              Password
+          <div class="space-y-1">
+            <label for="password" class="block text-[10px] font-black text-[#E30A17] uppercase tracking-[0.2em] ml-1">
+              PASSWORD
             </label>
             <div class="mt-1">
               <input id="password" name="password" type="password" autocomplete="current-password" required v-model="password"
-                class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" />
+                placeholder="••••••••"
+                class="appearance-none block w-full px-4 py-3 bg-[#1A1A1A] border border-[#262626] rounded-xl shadow-sm placeholder-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-[#E30A17] focus:border-transparent sm:text-sm font-bold transition-all" />
             </div>
           </div>
 
-          <div v-if="authStore.error" class="text-red-500 text-sm mt-2">
+          <div v-if="authStore.error" class="bg-red-900/20 border border-red-900/50 text-red-500 text-[11px] p-3 rounded-lg font-bold">
             {{ authStore.error }}
           </div>
 
           <div>
             <button type="submit" :disabled="loading"
-              class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-              <span v-if="loading">Signing in...</span>
-              <span v-else>Sign in</span>
+              class="w-full flex justify-center py-4 px-4 border border-transparent rounded-2xl shadow-xl text-xs font-black text-white bg-[#E30A17] hover:bg-[#F51B28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E30A17] transition-all transform active:scale-[0.98] tracking-[0.2em] uppercase">
+              <span v-if="loading">AUTHENTICATING...</span>
+              <span v-else>SIGN IN TO CONSOLE</span>
             </button>
           </div>
         </form>

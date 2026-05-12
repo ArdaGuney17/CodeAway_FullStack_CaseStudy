@@ -1,62 +1,65 @@
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
     <!-- Backdrop -->
-    <div class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" @click="$emit('close')"></div>
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity" @click="$emit('close')"></div>
 
     <!-- Modal Content -->
-    <div class="relative bg-white rounded-xl shadow-2xl overflow-hidden w-full max-w-2xl transform transition-all flex flex-col max-h-[90vh]">
+    <div class="relative bg-[#111] rounded-3xl shadow-2xl overflow-hidden w-full max-w-2xl transform transition-all flex flex-col max-h-[90vh] border border-[#262626]">
       <!-- Header -->
-      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-white sticky top-0 z-10">
-        <h3 class="text-xl font-bold text-gray-900">
-          {{ isEditing ? 'Edit Parameter' : 'Create New Parameter' }}
-        </h3>
-        <button @click="$emit('close')" class="text-gray-400 hover:text-gray-600 transition-colors">
+      <div class="px-8 py-6 border-b border-[#1F1F1F] flex items-center justify-between bg-[#111] sticky top-0 z-10">
+        <div>
+          <h3 class="text-xl font-black text-white tracking-tight uppercase italic italic-bold">
+            {{ isEditing ? 'Modify Parameter' : 'Register Parameter' }}
+          </h3>
+          <p class="text-[10px] text-[#E30A17] font-black uppercase tracking-[0.2em] mt-1">System Configuration</p>
+        </div>
+        <button @click="$emit('close')" class="w-10 h-10 flex items-center justify-center rounded-xl bg-[#1A1A1A] text-gray-400 hover:text-white hover:bg-[#222] transition-all border border-[#262626]">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <!-- Body -->
-      <div class="p-6 overflow-y-auto flex-1 space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div class="space-y-1">
-            <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Parameter Key</label>
+      <div class="p-8 overflow-y-auto flex-1 space-y-8 custom-scrollbar">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-[#E30A17] uppercase tracking-[0.2em] ml-1">Identity Key</label>
             <input 
               v-model="form.key" 
               :disabled="isEditing" 
               type="text" 
-              placeholder="e.g. latest_version"
-              class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50" 
+              placeholder="e.g. LATEST_VERSION"
+              class="w-full px-4 py-3 bg-[#1A1A1A] border border-[#262626] rounded-xl text-white font-bold focus:ring-2 focus:ring-[#E30A17] focus:border-transparent outline-none transition-all disabled:opacity-50" 
             />
           </div>
-          <div class="space-y-1">
-            <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Value Type</label>
-            <select v-model="form.type" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all">
-              <option value="string">String</option>
-              <option value="number">Number</option>
-              <option value="json">JSON</option>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-[#E30A17] uppercase tracking-[0.2em] ml-1">Data Schema</label>
+            <select v-model="form.type" class="w-full px-4 py-3 bg-[#1A1A1A] border border-[#262626] rounded-xl text-white font-bold focus:ring-2 focus:ring-[#E30A17] outline-none transition-all appearance-none cursor-pointer">
+              <option value="string">String Literal</option>
+              <option value="number">Numeric Value</option>
+              <option value="json">JSON Structure</option>
             </select>
           </div>
         </div>
 
-        <div class="space-y-1">
-          <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Default Value</label>
+        <div class="space-y-2">
+          <label class="text-[10px] font-black text-[#E30A17] uppercase tracking-[0.2em] ml-1">Master Value</label>
           <textarea 
             v-model="form.defaultValue" 
             rows="3" 
-            placeholder="Enter the default value..."
-            class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all font-mono text-sm"
+            placeholder="Define the global fallback value..."
+            class="w-full px-4 py-3 bg-[#1A1A1A] border border-[#262626] rounded-xl text-white font-mono text-sm focus:ring-2 focus:ring-[#E30A17] outline-none transition-all"
           ></textarea>
         </div>
 
-        <div class="space-y-1">
-          <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Description</label>
+        <div class="space-y-2">
+          <label class="text-[10px] font-black text-[#E30A17] uppercase tracking-[0.2em] ml-1">Documentation</label>
           <input 
             v-model="form.description" 
             type="text" 
-            placeholder="What is this parameter for?"
-            class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all" 
+            placeholder="Context for this configuration..."
+            class="w-full px-4 py-3 bg-[#1A1A1A] border border-[#262626] rounded-xl text-white font-bold focus:ring-2 focus:ring-[#E30A17] outline-none transition-all" 
           />
         </div>
 
@@ -66,22 +69,22 @@
           :config-data="form" 
         />
 
-        <div v-if="error" class="bg-red-50 text-red-600 text-xs p-4 rounded-lg border border-red-100 font-medium">
+        <div v-if="error" class="bg-red-900/20 text-red-500 text-xs p-4 rounded-xl border border-red-900/40 font-bold uppercase tracking-wider">
           {{ error }}
         </div>
       </div>
 
       <!-- Footer -->
-      <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-end space-x-3 sticky bottom-0 z-10">
-        <button @click="$emit('close')" class="px-4 py-2 text-sm font-bold text-gray-500 hover:text-gray-700 transition-colors">
-          Cancel
+      <div class="px-8 py-6 bg-[#0D0D0D] border-t border-[#1F1F1F] flex items-center justify-end space-x-4 sticky bottom-0 z-10">
+        <button @click="$emit('close')" class="px-6 py-3 text-xs font-black text-gray-500 hover:text-white transition-colors uppercase tracking-widest">
+          Discard
         </button>
         <button 
           @click="save" 
           :disabled="loading" 
-          class="px-6 py-2 bg-indigo-600 text-white text-sm font-bold rounded-lg shadow-lg shadow-indigo-200 hover:bg-indigo-700 disabled:opacity-50 transition-all"
+          class="px-10 py-3 bg-[#E30A17] text-white text-xs font-black rounded-xl shadow-xl shadow-red-900/20 hover:bg-[#F51B28] disabled:opacity-50 transition-all active:scale-95 uppercase tracking-widest"
         >
-          {{ loading ? 'Saving...' : 'Save Parameter' }}
+          {{ loading ? 'PROCESSING...' : (isEditing ? 'COMMIT CHANGES' : 'CREATE PARAMETER') }}
         </button>
       </div>
     </div>

@@ -57,5 +57,14 @@ export const configService = {
       throw new Error(errorData.error || 'Failed to get AI suggestions');
     }
     return response.json();
+  },
+
+  async delete(id) {
+    const headers = await getHeaders();
+    const response = await fetch(`${API_URL}/api/configs/${id}`, {
+      method: 'DELETE',
+      headers
+    });
+    if (!response.ok) throw new Error('Failed to delete config');
   }
 };

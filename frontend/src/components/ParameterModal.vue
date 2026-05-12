@@ -75,17 +75,29 @@
       </div>
 
       <!-- Footer -->
-      <div class="px-8 py-6 bg-[#080112] border-t border-[#1F1235] flex items-center justify-end space-x-4 sticky bottom-0 z-10">
-        <button @click="$emit('close')" class="px-6 py-3 text-xs font-black text-gray-500 hover:text-white transition-colors uppercase tracking-widest">
-          Discard
-        </button>
-        <button 
-          @click="save" 
-          :disabled="loading" 
-          class="px-10 py-3 bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] text-white text-xs font-black rounded-xl shadow-xl shadow-purple-900/20 hover:opacity-90 disabled:opacity-50 transition-all active:scale-95 uppercase tracking-widest"
-        >
-          {{ loading ? 'PROCESSING...' : (isEditing ? 'COMMIT CHANGES' : 'CREATE PARAMETER') }}
-        </button>
+      <div class="px-8 py-6 bg-[#080112] border-t border-[#1F1235] flex items-center justify-between sticky bottom-0 z-10">
+        <div>
+          <button 
+            v-if="isEditing" 
+            @click="handleDelete" 
+            :disabled="loading"
+            class="text-xs font-black text-red-500 hover:text-red-400 transition-colors uppercase tracking-widest disabled:opacity-50"
+          >
+            Delete Parameter
+          </button>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button @click="$emit('close')" class="px-6 py-3 text-xs font-black text-gray-500 hover:text-white transition-colors uppercase tracking-widest">
+            Discard
+          </button>
+          <button 
+            @click="save" 
+            :disabled="loading" 
+            class="px-10 py-3 bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] text-white text-xs font-black rounded-xl shadow-xl shadow-purple-900/20 hover:opacity-90 disabled:opacity-50 transition-all active:scale-95 uppercase tracking-widest"
+          >
+            {{ loading ? 'PROCESSING...' : (isEditing ? 'COMMIT CHANGES' : 'CREATE PARAMETER') }}
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -94,36 +106,36 @@
 <script setup>
 import { ref, watch, reactive } from 'vue';
 import CountryOverridesPanel from './CountryOverridesPanel.vue';
+import { configService } from '../services/configService';
 
 const props = defineProps({
   isOpen: Boolean,
-  config: Object,
-  isEditing: Boolean
+  isEditing: Boolean,
+  config: Object
 });
 
-const emit = defineEmits(['close', 'save']);
+const emit = defineEmits(['close', 'save', 'delete']);
+
+const loading = ref(false);
+const error = ref('');
 
 const form = reactive({
   key: '',
   type: 'string',
   defaultValue: '',
-  description: '',
-  version: 0
+  description: ''
 });
 
 const overridesList = ref([]);
-const error = ref('');
-const loading = ref(false);
 
-watch(() => props.isOpen, (isOpen) => {
-  if (isOpen) {
-    if (props.config) {
+watch(() => props.isOpen, (newVal) => {
+  if (newVal) {
+    error.value = '';
+    if (props.isEditing && props.config) {
       form.key = props.config.key;
       form.type = props.config.type;
       form.defaultValue = props.config.defaultValue;
       form.description = props.config.description;
-      form.version = props.config.version;
-      
       overridesList.value = Object.entries(props.config.countryOverrides || {}).map(([country, value]) => ({
         country,
         value
@@ -133,14 +145,10 @@ watch(() => props.isOpen, (isOpen) => {
       form.type = 'string';
       form.defaultValue = '';
       form.description = '';
-      form.version = 0;
       overridesList.value = [];
     }
-    error.value = '';
   }
 });
-
-// The addOverride and removeOverride functions are now inside CountryOverridesPanel.vue
 
 async function save() {
   if (!form.key || !form.defaultValue) {
@@ -148,24 +156,42 @@ async function save() {
     return;
   }
 
-  // Convert list back to object
-  const countryOverrides = {};
-  for (const item of overridesList.value) {
-    if (!item.country) {
-      error.value = 'Country code cannot be empty';
-      return;
-    }
-    countryOverrides[item.country.toUpperCase()] = item.value;
+  loading.value = true;
+  error.value = '';
+
+  try {
+    const countryOverrides = {};
+    overridesList.value.forEach(o => {
+      if (o.country && o.value) {
+        countryOverrides[o.country.toUpperCase()] = o.value;
+      }
+    });
+
+    const payload = {
+      ...form,
+      countryOverrides,
+      version: props.isEditing ? props.config.version : 1
+    };
+
+    emit('save', payload);
+  } catch (err) {
+    error.value = err.message;
+  } finally {
+    loading.value = false;
+  }
+}
+
+async function handleDelete() {
+  if (!confirm('Are you sure you want to permanently delete this parameter? This action cannot be undone.')) {
+    return;
   }
 
   loading.value = true;
   error.value = '';
-  
+
   try {
-    await emit('save', { 
-      ...form, 
-      countryOverrides 
-    });
+    await configService.delete(props.config.id);
+    emit('delete', props.config.id);
   } catch (err) {
     error.value = err.message;
   } finally {

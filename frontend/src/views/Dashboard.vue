@@ -94,6 +94,7 @@
       :is-editing="isEditing"
       @close="isModalOpen = false"
       @save="handleSave"
+      @delete="handleDelete"
     />
   </div>
 </template>
@@ -151,6 +152,11 @@ const handleSave = async (formData) => {
   } else {
     await configService.create(formData);
   }
+  isModalOpen.value = false;
+  fetchConfigs();
+};
+
+const handleDelete = () => {
   isModalOpen.value = false;
   fetchConfigs();
 };
